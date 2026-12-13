@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183a2e">
+
+<title>LUVIM MANITTO</title>
+
+<meta property="og:title" content="LUVIM MANITTO · 비밀편지가 도착했어요! 💌">
+<meta property="og:description" content="러빔의 특별한 크리스마스, 당신의 비밀 친구를 만나보세요.">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #a93843, #63101e 75%);
+  color: #f9efd9;
+  font-family: Georgia, 'Malgun Gothic', sans-serif;
+  min-height: 100vh;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.frame {
+  position: relative;
+  max-width: 540px;
+  margin: 24px auto;
+  padding: 9px;
+  background: #173a2c;
+  box-shadow: 0 16px 70px #24080b88;
+  border: 1px solid #c9a86a;
+}
+
+.inner {
+  position: relative;
+  border: 1px solid #b79a63;
+  outline: 1px solid #64704e;
+  outline-offset: -5px;
+  padding: 0 24px 30px;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    #30543c,
+    #10291e 85%
+  );
+  text-align: center;
+  overflow: hidden;
+}
+
+.garland {
+  display: block;
+  width: calc(100% + 48px);
+  margin: 0 -24px -12px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #e3c58c;
+  margin: 10px 0 15px;
+}
+
+.brand {
+  font-size: clamp(36px, 10vw, 60px);
+  letter-spacing: 6px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.script {
+  font-size: clamp(50px, 13vw, 80px);
+  font-style: italic;
+  line-height: 1;
+  margin: 0;
+  color: #f9ebcc;
+  letter-spacing: -2px;
+}
+
+.subtitle {
+  letter-spacing: 5px;
+  color: #dfc28e;
+  font-size: 11px;
+  margin: 18px 0;
+}
+
+.rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg, transparent, #c9a86a, transparent
+  );
+  margin: 24px 0;
+}
+
+.desc {
+  font: 14px/1.9 'Malgun Gothic', sans-serif;
+  color: #efe5d3;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 15px 12px;
+  border: 1px solid #c9a86a;
+  border-radius: 4px;
+  margin: 12px 0;
+  background: linear-gradient(135deg, #b83d49, #801526);
+  color: #fff5e2;
+  font-weight: bold;
+  box-shadow: 0 4px 14px #0002;
+  transition: transform .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.cream {
+  background: #f5ead5;
+  color: #234331;
+}
+
+.yellow {
+  background: #fee500;
+  color: #302615;
+  border-color: #fee500;
+}
+
+.ghost {
+  background: transparent;
+  color: #f3dfb6;
+  box-shadow: none;
+}
+
+.panel {
+  background: #f8efdd;
+  color: #243e2e;
+  border: 1px solid #c9a86a;
+  border-radius: 5px;
+  padding: 20px;
+  margin: 18px 0;
+  text-align: left;
+  font-family: 'Malgun Gothic', sans-serif;
+}
+
+.panel h2, .panel h3 {
+  text-align: center;
+  margin: 8px 0 15px;
+  color: #244532;
+}
+
+.panel p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 14px;
+}
+
+.panel input,
+.panel textarea,
+.panel select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cdbb98;
+  border-radius: 4px;
+  background: #fffaf0;
+  color: #203d2d;
+  margin: 7px 0;
+  font-size: 16px;
+}
+
+.panel textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.panel .ghost {
+  color: #315443;
+}
+
+.panel .btn {
+  font-size: 14px;
+}
+
+.small {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #786b57;
+}
+
+.person {
+  padding: 12px 0;
+  border-bottom: 1px solid #dcccaf;
+  overflow-wrap: anywhere;
+}
+
+.person .btn {
+  margin: 8px 0 0;
+}
+
+.status {
+  float: right;
+  font-size: 12px;
+  color: #776b55;
+}
+
+.stats {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.stats div {
+  flex: 1;
+  text-align: center;
+  padding: 10px 3px;
+  background: #e9dfca;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.stats b {
+  display: block;
+  font-size: 22px;
+  color: #8e1f28;
+}
+
+.err {
+  color: #a62030;
+  background: #fae5df;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* 하얀 눈 내리는 효과 */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  overflow: hidden;
+}
+
+.flake {
+  position: absolute;
+  top: -30px;
+  color: #ffffff;
+  text-shadow: 0 0 7px white;
+  animation: fall linear infinite;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+  font-variant-emoji: text;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(45px, 110vh) rotate(180deg);
+  }
+}
+
+/* 반짝이는 크리스마스 전구 */
+
+.light {
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+/* 움직이는 빨간 리본 */
+
+.ribbon {
+  transform-origin: 180px 35px;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  to { transform: rotate(3deg); }
+}
+
+/* 비밀편지 공개 효과 */
+
+.letter {
+  position: relative;
+  background: #fff8e8;
+  border: double 4px #c9a86a;
+  padding: 28px 12px;
+  text-align: center;
+  animation: reveal .7s ease-out;
+  overflow-wrap: anywhere;
+}
+
+.letter strong {
+  display: block;
+  color: #8e1f28;
+  font-size: 32px;
+  margin: 22px 0;
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  margin: 15px auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #a52c3b;
+  color: #f4d99b;
+  font-size: 28px;
+  box-shadow: 0 2px 5px #0004;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.footer {
+  color: #e4cc99;
+  font-size: 21px;
+}
+
+.footer small {
+  display: block;
+  font: 12px/2 'Malgun Gothic', sans-serif;
+  color: #efe3ca;
+  margin: 8px 0;
+}
+
+.links {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  background: #e9dfca;
+  padding: 10px;
+  user-select: all;
+}
+
+.busy {
+  opacity: .7;
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .frame {
+    margin: 10px;
+  }
+
+  .inner {
+    padding: 0 17px 24px;
+  }
+
+  .garland {
+    width: calc(100% + 34px);
+    margin: 0 -17px -12px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flake, .light, .ribbon, .letter {
+    animation: none;
+  }
+
+  .snow {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" aria-hidden="true" id="snow"></div>
+
+<main class="frame">
+<div class="inner">
+
+<!-- 크리스마스 가랜드와 벨벳 리본 -->
+
+<svg class="garland"
+     viewBox="0 0 360 165"
+     aria-hidden="true">
+
+  <defs>
+    <linearGradient id="r" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#db5259"/>
+      <stop offset=".45" stop-color="#941a2a"/>
+      <stop offset="1" stop-color="#560d1a"/>
+    </linearGradient>
+
+    <radialGradient id="gl">
+      <stop stop-color="#fff9c7"/>
+      <stop offset=".25" stop-color="#f7cb7b"/>
+      <stop offset="1" stop-color="#f7cb7b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="foliage"></g>
+
+  <path d="M0 25 Q180 105 360 25"
+        fill="none" stroke="#a98d54"/>
+
+  <g id="lights"></g>
+
+  <g class="ribbon"
+     fill="url(#r)"
+     stroke="#b74750">
+
+    <path d="M180 48 C155 68 159 112 127 153
+             L155 145 L163 160 Q190 105 185 51Z"/>
+
+    <path d="M180 48 C207 69 203 109 233 150
+             L206 143 L196 157 Q175 103 175 51Z"/>
+
+    <path d="M177 48 C155 20 106 -5 91 27
+             C72 70 144 78 177 54Z"/>
+
+    <path d="M183 48 C205 20 254 -5 269 27
+             C288 70 216 78 183 54Z"/>
+
+    <rect x="169" y="38"
+          width="22" height="27" rx="5"/>
+  </g>
+
+</svg>
+
+<div class="eyebrow">
+  ✦ CHRISTMAS EDITION 2026 ✦
+</div>
+
+<h1 class="brand">LUVIM</h1>
+
+<div class="script">Manitto</div>
+
+<div class="subtitle">
+  S E C R E T &nbsp; F R I E N D
+</div>
+
+<div class="rule"></div>
+
+<div id="app" aria-live="polite"></div>
+
+<div class="rule"></div>
+
+<div class="footer">
+  December 20
+
+  <small>
+    선물 교환일 · 12월 20일 주일<br>
+    선물 금액 · 20,000원 이하<br>
+    성탄축제 이후 · 드림홀 1층 청년부실
+  </small>
+
+  ✧ ❦ ✧
+</div>
+
+</div>
+</main>
+
+<script>
+
+// ★ 여기에 Apps Script에서 배포한 웹 앱 URL을 넣으세요.
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbyQ7AUSpbvNJHiPqIYrOdgEUDggU_sv_zYP7iQSHjqZ3glf-YH76viaoq9oKoiqis6t/exec';
+
+const GROUPS = {
+  '이육': '최석현',
+  '할렐야루': '신반석',
+  '믿소사': '정진희',
+  '업사이드': '최예진',
+  '티라노': '최영선',
+  '예스': '이상현'
+};
+
+const app = document.getElementById('app');
+const $ = id => document.getElementById(id);
+
+let room = null;
+let member = null;
+
+const params = new URLSearchParams(
+  location.hash.slice(1)
+);
+
+function esc(s) {
+  return String(s ?? '').replace(
+    /[&<>"']/g,
+    c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c])
+  );
+}
+
+function urlFor(obj) {
+  const u = new URL(location.href);
+  u.search = '';
+  u.hash = new URLSearchParams(obj).toString();
+  return u.href;
+}
+
+function show(html) {
+  app.innerHTML = html;
+}
+
+function panel(html) {
+  show(
+    '<section class="panel">' +
+    html +
+    '<div id="error" role="alert"></div>' +
+    '</section>'
+  );
+}
+
+function error(msg) {
+  const el = $('error');
+
+  if (el) {
+    el.className = 'err';
+    el.textContent = msg;
+  } else {
+    show(
+      '<p class="err">' + esc(msg) + '</p>' +
+      '<button class="btn cream" id="home">처음으로</button>'
+    );
+
+    $('home').onclick = home;
+  }
+}
+
+// 구글 Apps Script 서버 연결
+
+async function api(action, data = {}) {
+
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API_URL)) {
+    throw Error(
+      '웹 앱 URL을 index.html에 먼저 설정해 주세요.'
+    );
+  }
+
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=UTF-8'
+    },
+    body: JSON.stringify({
+      action,
+      ...data
+    }),
+    redirect: 'follow'
+  });
+
+  if (!res.ok) {
+    throw Error('서버 연결에 실패했어요.');
+  }
+
+  let r;
+
+  try {
+    r = await res.json();
+  } catch {
+    throw Error(
+      '웹 앱 배포 권한이 모든 사용자로 설정되어 있는지 확인해 주세요.'
+    );
+  }
+
+  if (!r.ok) {
+    throw Error(r.message || '요청에 실패했어요.');
+  }
+
+  return r;
+}
+
+async function busy(fn) {
+  app.classList.add('busy');
+
+  try {
+    await fn();
+  } catch (e) {
+    error(e.message || '연결을 확인해 주세요.');
+  } finally {
+    app.classList.remove('busy');
+  }
+}
+
+// 생성한 마니또 방 저장
+
+function readSaved() {
+  try {
+    return JSON.parse(
+      localStorage.getItem('luvimRooms2026') || '[]'
+    );
+  } catch {
+    return [];
+  }
+}
+
+function saveRoom(r) {
+  try {
+    const a = readSaved().filter(
+      x => x.roomId !== r.roomId
+    );
+
+    a.push({
+      roomId: r.roomId,
+      manageToken: r.manageToken,
+      group: r.group
+    });
+
+    localStorage.setItem(
+      'luvimRooms2026',
+      JSON.stringify(a)
+    );
+  } catch {}
+}
+
+// 메인 화면
+
+function home() {
+
+  history.replaceState(null, '', urlFor({}));
+
+  room = null;
+  member = null;
+
+  const saved = readSaved();
+
+  show(`
+    <p class="desc">
+      당신에게 비밀편지가 도착했어요.<br>
+      서로에게 선물이 되어주는<br>
+      러빔의 특별한 크리스마스
+    </p>
+
+    <button class="btn" id="member">
+      ✉ &nbsp; 나의 비밀편지 열어보기
+    </button>
+
+    <button class="btn cream" id="create">
+      마니또 방 만들기 &nbsp; →
+    </button>
+
+    ${saved.length ? `
+      <div class="panel">
+        <h3>내가 만든 마니또 방</h3>
+
+        ${saved.map((r, i) => `
+          <button class="btn cream saved" data-i="${i}">
+            ${esc(r.group)} 목장 관리하기
+          </button>
+        `).join('')}
+      </div>
+    ` : ''}
+  `);
+
+  $('member').onclick = memberEntry;
+  $('create').onclick = create;
+
+  document.querySelectorAll('.saved').forEach(b => {
+    b.onclick = () => openRoom(saved[+b.dataset.i]);
+  });
+}
+
+// 목원 비밀편지 접속
+
+function memberEntry() {
+
+  panel(`
+    <h2>나의 비밀편지</h2>
+
+    <p>
+      목자에게 받은 개인 비밀 링크를 열면
+      마니또를 확인할 수 있어요.
+      다시 확인할 때도 같은 링크가 필요해요.
+    </p>
+
+    <label for="invite">받은 비밀 링크</label>
+
+    <input id="invite"
+           type="url"
+           placeholder="비밀 링크 붙여넣기">
+
+    <button class="btn" id="go">
+      비밀편지 열기
+    </button>
+
+    <button class="btn ghost" id="back">
+      처음으로
+    </button>
+  `);
+
+  $('back').onclick = home;
+
+  $('go').onclick = () => {
+    try {
+
+      const u = new URL($('invite').value.trim());
+
+      const t = new URLSearchParams(
+        u.hash.slice(1)
+      ).get('member');
+
+      if (
+        u.origin !== location.origin ||
+        u.pathname !== location.pathname ||
+        !t
+      ) {
+        throw Error();
+      }
+
+      openMember(t);
+
+    } catch {
+      error('올바른 개인 비밀 링크를 입력해 주세요.');
+    }
+  };
+}
+
+// 목자 마니또 방 만들기
+
+function create() {
+
+  panel(`
+    <h2>마니또 방 만들기</h2>
+
+    <label for="group">우리 목장</label>
+
+    <select id="group">
+      <option value="">목장 선택</option>
+
+      ${Object.entries(GROUPS).map(([g, l]) => `
+        <option value="${esc(g)}">
+          ${esc(g)} · ${esc(l)} 목자
+        </option>
+      `).join('')}
+
+    </select>
+
+    <label for="names">참석 목원 명단</label>
+
+    <textarea id="names"
+      placeholder="한 줄에 한 명씩 입력해 주세요."></textarea>
+
+    <p class="small" id="count">
+      참가 인원 0명
+    </p>
+
+    <p class="small">
+      목자도 참여할 경우 명단에 포함해 주세요.<br>
+      최소 2명, 최대 100명까지 참여할 수 있어요.<br>
+      추첨 이후에는 명단을 변경할 수 없어요.
+    </p>
+
+    <button class="btn" id="draw">
+      마니또 방 생성 및 추첨 ♡
+    </button>
+
+    <button class="btn ghost" id="back">
+      처음으로
+    </button>
+  `);
+
+  $('back').onclick = home;
+
+  const names = () =>
+    $('names').value
+      .split(/\r?\n/)
+      .map(x => x.trim())
+      .filter(Boolean);
+
+  $('names').oninput = () => {
+    $('count').textContent =
+      '참가 인원 ' + names().length + '명';
+  };
+
+  $('draw').onclick = () => {
+
+    const n = names();
+    const g = $('group').value;
+
+    if (
+      !g ||
+      n.length < 2 ||
+      n.length > 100 ||
+      new Set(n).size !== n.length
+    ) {
+      error(
+        '목장과 명단을 확인해 주세요. 중복 이름 없이 2~100명이 필요해요.'
+      );
+      return;
+    }
+
+    if (!confirm(
+      g + ' 목장 ' + n.length +
+      '명으로 추첨을 확정할까요?'
+    )) return;
+
+    busy(async () => {
+
+      const r = await api('createRoom', {
+        group: g,
+        names: n
+      });
+
+      room = r;
+
+      saveRoom(r);
+
+      history.replaceState(
+        null,
+        '',
+        urlFor({
+          room: r.roomId,
+          manage: r.manageToken
+        })
+      );
+
+      manage(r);
+
+    });
+  };
+}
+
+// 목자 관리 페이지 재접속
+
+async function openRoom(r) {
+
+  await busy(async () => {
+
+    const a = await api('manageRoom', {
+      roomId: r.roomId,
+      manageToken: r.manageToken
+    });
+
+    room = {
+      ...a,
+      roomId: r.roomId,
+      manageToken: r.manageToken
+    };
+
+    saveRoom(room);
+
+    history.replaceState(
+      null,
+      '',
+      urlFor({
+        room: room.roomId,
+        manage: room.manageToken
+      })
+    );
+
+    manage(room);
+  });
+}
+
+// 메시지 복사
+
+async function copy(text) {
+
+  if (navigator.clipboard && window.isSecureContext) {
+
+    await navigator.clipboard.writeText(text);
+
+  } else {
+
+    const t = document.createElement('textarea');
+
+    t.value = text;
+    document.body.appendChild(t);
+    t.select();
+
+    const ok = document.execCommand('copy');
+
+    t.remove();
+
+    if (!ok) {
+      throw Error(
+        '복사하지 못했어요. 링크를 직접 복사해 주세요.'
+      );
+    }
+  }
+}
+
+// 목원별 비밀편지 공유
+
+async function sharePerson(p) {
+
+  const url = urlFor({
+    member: p.token
+  });
+
+  const text =
+    '💌 LUVIM MANITTO\n\n' +
+    p.name + '님, 당신만을 위한 비밀편지가 도착했어요!\n\n' +
+    '당신의 비밀 친구는 누구일까요?\n' +
+    '개인 인증코드를 직접 설정하고 나의 마니또를 확인해 주세요.\n\n' +
+    '🎁 선물 금액 : 2만원 이하\n' +
+    '📅 선물 교환일 : 12월 20일 주일\n\n' +
+    '쉿! 마니또의 정체는 비밀이에요. ♡\n\n';
+
+  if (navigator.share) {
+
+    try {
+
+      await navigator.share({
+        title: 'LUVIM MANITTO',
+        text: text,
+        url: url
+      });
+
+      return;
+
+    } catch (e) {
+
+      if (e.name === 'AbortError') return;
+
+    }
+  }
+
+  try {
+
+    await copy(text + url);
+
+    alert(
+      '개인 비밀편지 메시지를 복사했어요. 해당 목원에게만 카카오톡으로 보내 주세요.'
+    );
+
+  } catch {
+
+    prompt(
+      '아래 메시지를 복사해 개인톡으로 보내 주세요.',
+      text + url
+    );
+
+  }
+}
+
+// 목자 관리 화면
+
+function manage(r) {
+
+  const checked = r.people.filter(
+    p => p.checked
+  ).length;
+
+  panel(`
+    <h2>${esc(r.group)} 목장</h2>
+
+    <p style="text-align:center">
+      ${esc(r.leader)} 목자 · 추첨 완료
+    </p>
+
+    <div class="stats">
+
+      <div>
+        참가 인원
+        <b>${r.people.length}</b>
+        명
+      </div>
+
+      <div>
+        확인 완료
+        <b>${checked}</b>
+        명
+      </div>
+
+      <div>
+        미확인
+        <b>${r.people.length - checked}</b>
+        명
+      </div>
+
+    </div>
+
+    <h3>목원별 비밀편지 전달</h3>
+
+    <p class="small">
+      인증코드와 마니또 결과는 표시하지 않아요.
+      비밀편지는 해당 목원에게만 보내 주세요.
+    </p>
+
+    ${r.people.map((p, i) => `
+      <div class="person">
+
+        <b>${esc(p.name)}</b>
+
+        <span class="status">
+          ${p.checked ? '✓ 확인 완료' : '미확인'}
+        </span>
+
+        <button class="btn yellow share" data-i="${i}">
+          💬 ${esc(p.name)}님에게 비밀편지 공유
+        </button>
+
+      </div>
+    `).join('')}
+
+    <button class="btn cream" id="refresh">
+      확인 현황 새로고침
+    </button>
+
+    <h3>관리용 비밀 링크</h3>
+
+    <p class="small">
+      다른 기기에서 방을 관리하려면 이 링크를 보관하세요.
+      단톡방에는 공유하지 마세요.
+    </p>
+
+    <div class="links">
+      ${esc(urlFor({
+        room: r.roomId,
+        manage: r.manageToken
+      }))}
+    </div>
+
+    <button class="btn cream" id="copyManage">
+      관리 링크 복사
+    </button>
+
+    <button class="btn ghost" id="back">
+      처음으로
+    </button>
+  `);
+
+  document.querySelectorAll('.share').forEach(b => {
+
+    b.onclick = () => sharePerson(
+      r.people[+b.dataset.i]
+    );
+
+  });
+
+  $('refresh').onclick = () => openRoom(r);
+
+  $('copyManage').onclick = async () => {
+
+    try {
+
+      await copy(
+        urlFor({
+          room: r.roomId,
+          manage: r.manageToken
+        })
+      );
+
+      alert('관리 링크를 복사했어요.');
+
+    } catch (e) {
+
+      error(e.message);
+
+    }
+  };
+
+  $('back').onclick = home;
+}
+
+// 개인 비밀편지 불러오기
+
+async function openMember(token) {
+
+  await busy(async () => {
+
+    const r = await api('memberInfo', {
+      token
+    });
+
+    member = {
+      ...r,
+      token
+    };
+
+    history.replaceState(
+      null,
+      '',
+      urlFor({
+        member: token
+      })
+    );
+
+    memberForm(member);
+  });
+}
+
+// 목원 인증코드 설정 및 확인
+
+function memberForm(m) {
+
+  panel(`
+    <div class="seal">✉</div>
+
+    <h2>
+      ${esc(m.name)}님에게<br>
+      비밀편지가 도착했어요!
+    </h2>
+
+    <p style="text-align:center">
+      ${esc(m.group)} 목장 · ${esc(m.leader)} 목자
+    </p>
+
+    <label for="name">본인 이름</label>
+
+    <input id="name"
+           autocomplete="off"
+           placeholder="이름 입력">
+
+    <label for="pin">
+      ${m.registered
+        ? '개인 인증코드 4자리'
+        : '나만의 인증코드 4자리 설정'}
+    </label>
+
+    <input id="pin"
+           type="password"
+           inputmode="numeric"
+           maxlength="4"
+           autocomplete="off"
+           placeholder="숫자 4자리">
+
+    ${!m.registered ? `
+
+      <label for="confirmPin">
+        인증코드 다시 입력
+      </label>
+
+      <input id="confirmPin"
+             type="password"
+             inputmode="numeric"
+             maxlength="4"
+             autocomplete="off"
+             placeholder="숫자 4자리 확인">
+
+      <p class="small">
+        나중에 다시 확인할 때 필요해요.
+        다른 사람에게 알려주지 마세요.
+        다른 서비스의 비밀번호는 재사용하지 마세요.
+      </p>
+
+    ` : ''}
+
+    <button class="btn" id="reveal">
+      두근두근! 나의 마니또 확인하기 ♡
+    </button>
+
+    <button class="btn ghost" id="back">
+      처음으로
+    </button>
+  `);
+
+  $('back').onclick = home;
+
+  $('pin').oninput = () => {
+    $('pin').value = $('pin').value
+      .replace(/[^0-9]/g, '')
+      .slice(0, 4);
+  };
+
+  if ($('confirmPin')) {
+
+    $('confirmPin').oninput = () => {
+
+      $('confirmPin').value =
+        $('confirmPin').value
+          .replace(/[^0-9]/g, '')
+          .slice(0, 4);
+
+    };
+  }
+
+  $('reveal').onclick = () => {
+
+    const pin = $('pin').value;
+    const name = $('name').value.trim();
+
+    if (name !== m.name) {
+
+      error('이름이 일치하지 않아요.');
+      return;
+
+    }
+
+    if (
+      !/^\d{4}$/.test(pin) ||
+      (!m.registered && pin !== $('confirmPin').value)
+    ) {
+
+      error('숫자 4자리와 확인 코드를 확인해 주세요.');
+      return;
+
+    }
+
+    busy(async () => {
+
+      const r = await api('reveal', {
+        token: m.token,
+        name,
+        pin
+      });
+
+      member.registered = true;
+
+      result(r);
+
+    });
+  };
+}
+
+// 마니또 결과 공개
+
+function result(r) {
+
+  panel(`
+    <div class="letter">
+
+      <div class="eyebrow" style="color:#8e1f28">
+        ✦ YOUR SECRET FRIEND ✦
+      </div>
+
+      <div class="seal">♥</div>
+
+      <p>
+        ${esc(r.name)}님의 비밀 친구는...
+      </p>
+
+      <strong>
+        ${esc(r.target)} ♡
+      </strong>
+
+      <div style="
+        height:1px;
+        background:#c9a86a;
+        margin:20px auto;
+        width:80%;
+      "></div>
+
+      <p style="
+        font-family:Georgia,serif;
+        font-size:25px;
+        font-style:italic;
+        color:#8e1f28;
+      ">
+        Merry Christmas!
+      </p>
+
+      <p>
+        당신의 작은 선물이<br>
+        누군가의 특별한 크리스마스가 됩니다.
+      </p>
+
+      <p style="color:#8e1f28">
+        쉿, 우리만의 비밀이에요.
+      </p>
+
+      <p class="small">
+        선물 금액 20,000원 이하<br>
+        12월 20일 주일
+      </p>
+
+    </div>
+
+    <button class="btn cream" id="close">
+      비밀편지 닫기
+    </button>
+  `);
+
+  $('close').onclick = () => memberForm(member);
+}
+
+// 크리스마스 가랜드, 전구, 눈 장식 생성
+
+(function decorate() {
+
+  const ns = 'http://www.w3.org/2000/svg';
+
+  for (let i = 0; i < 32; i++) {
+
+    const g = document.createElementNS(ns, 'g');
+
+    g.setAttribute(
+      'transform',
+      `translate(
+        ${i * 12 - 7}
+        ${8 + 12 * Math.sin(i / 31 * Math.PI)}
+      )
+      rotate(
+        ${(i % 2 ? 1 : -1) * (24 + i % 4 * 12)}
+      )`
+    );
+
+    let h = `
+      <path d="M0 -10 L0 66"
+        stroke="#78865a"
+        stroke-width="1.6"/>
+    `;
+
+    for (let j = 0; j < 14; j++) {
+
+      const a = j * 4;
+      const l = 17 + j % 4 * 3;
+
+      h += `
+        <path
+          d="M0 ${a}
+             Q-8 ${a - 8} ${-l} ${a - 14}
+             M0 ${a}
+             Q8 ${a - 8} ${l} ${a - 14}"
+
+          fill="none"
+
+          stroke="${
+            [
+              '#456747',
+              '#5e7850',
+              '#284c37',
+              '#789064'
+            ][j % 4]
+          }"
+
+          stroke-width="2"
+          stroke-linecap="round"/>
+      `;
+    }
+
+    if (i % 5 === 0) {
+
+      h += `
+        <circle cx="-7" cy="36"
+          r="5.5" fill="#ad2939"/>
+
+        <circle cx="4" cy="40"
+          r="5" fill="#ce3f49"/>
+
+        <circle cx="-8" cy="34"
+          r="1.3" fill="#f0908a"/>
+      `;
+    }
+
+    g.innerHTML = h;
+    $('foliage').appendChild(g);
+  }
+
+  // 반짝이는 전구
+
+  for (let i = 0; i < 13; i++) {
+
+    const x = i * 29;
+
+    const y = 25 +
+      160 * (x / 360) * (1 - x / 360);
+
+    $('lights').innerHTML += `
+
+      <g class="light"
+         style="animation-delay:${i * .27}s">
+
+        <circle cx="${x}" cy="${y}"
+          r="17" fill="url(#gl)"/>
+
+        <circle cx="${x}" cy="${y}"
+          r="2.7" fill="#ffefaf"/>
+
+      </g>
+    `;
+  }
+
+  // 하얀 눈송이
+
+  for (let i = 0; i < 55; i++) {
+
+    const f = document.createElement('span');
+
+    f.className = 'flake';
+
+    f.textContent =
+      i % 7 === 0 ? '❄︎' : '•';
+
+    f.style.cssText = `
+      left:${Math.random() * 100}%;
+      font-size:${4 + Math.random() * 11}px;
+      opacity:${.3 + Math.random() * .7};
+      animation-duration:${6 + Math.random() * 10}s;
+      animation-delay:${-Math.random() * 16}s;
+    `;
+
+    $('snow').appendChild(f);
+  }
+
+})();
+
+// 링크 종류에 따른 최초 접속 화면
+
+if (params.get('member')) {
+
+  show(`
+    <p class="desc">
+      비밀편지를 불러오는 중…
+    </p>
+  `);
+
+  openMember(params.get('member'));
+
+} else if (
+  params.get('room') &&
+  params.get('manage')
+) {
+
+  show(`
+    <p class="desc">
+      관리 화면을 불러오는 중…
+    </p>
+  `);
+
+  openRoom({
+    roomId: params.get('room'),
+    manageToken: params.get('manage')
+  });
+
+} else {
+
+  home();
+
+}
+
+</script>
+
+</body>
+</html>
